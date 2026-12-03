@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+
+  <body>
+
+    {%- include header.html -%}
+
+    {%- comment -%}
+      覆盖主题版 default：把内容区改成「左侧栏 + 右主体」两栏结构。
+      侧栏在 _includes/side-nav.html，样式在 assets/main.scss。
+    {%- endcomment -%}
+    <main class="page-content" aria-label="Content">
+      <div class="wrapper">
+        <div class="layout-shell">
+          {%- include side-nav.html -%}
+          <div class="main-col">
+            {{ content }}
+          </div>
+        </div>
+      </div>
+    </main>
+
+    {%- include footer.html -%}
+
+  </body>
+
+</html>

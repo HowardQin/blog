@@ -1,3 +1,9 @@
+---
+layout: post
+title: "FastMCP 实现 MCP 服务端与客户端"
+categories: 工作笔记
+---
+
 FastMCP实现MCP服务端和客户端。<br>
 演示服务端返回进度数据（Progress），演示工具执行中途向客户端请求补充信息（Elicitation）。
 

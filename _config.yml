@@ -18,7 +18,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Your awesome title
+title: "Howard's Work Record"
 email: howard.q@outlook.com
 
 baseurl: "/blog" # the subpath of your site, e.g. /blog
@@ -27,6 +27,24 @@ github_username:  HowardQin
 
 # Build settings
 theme: minima
+
+# 日期显示格式（主题默认是 "Dec 3, 2026" 这种英文格式）
+minima:
+  date_format: "%Y-%m-%d"
+
+# 文章 URL 固定为「年/月/日/标题」，不含分类，
+# 这样给文章加 categories 不会改变已有链接。
+permalink: /:year/:month/:day/:title:output_ext
+
+# 栏目定义：home 布局按此顺序分组显示，新增栏目在这里加一行即可。
+columns:
+  - title: 工作笔记
+    url: /notes/
+  - title: 每日工作
+    url: /daily/
+
+# 顶部导航已改由左侧栏承担（见 _includes/side-nav.html），
+# 栏目顺序同样由上面的 columns 决定，不再需要 header_pages。
 
 # Exclude from processing.
 # The following items will not be processed, by default.

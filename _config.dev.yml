@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------
+# 本地预览专用覆盖配置（只在本地 serve 时叠加，不参与 GitHub Pages 构建）
+#
+# 用法：
+#   bundle exec jekyll serve --config _config.yml,_config.dev.yml
+# 或者直接运行仓库根目录的 serve-local.ps1
+#
+# 原理：_config.yml 里的 baseurl: "/blog" 是为线上项目页
+# (https://howardqin.github.io/blog/) 准备的。本地预览时页面在
+# 根路径 / 上，若不把 baseurl 置空，CSS/JS/图片全部 404。
+# ---------------------------------------------------------------
+
+url: "http://localhost:4000"
+baseurl: ""
+
+# 不把本地脚本当静态文件复制进 _site
+exclude:
+  - serve-local.ps1

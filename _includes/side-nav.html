@@ -1,0 +1,23 @@
+{%- comment -%}
+  左侧栏目导航。
+  栏目从 _config.yml 的 columns 读取，顺序即显示顺序。
+  About 已移回页头右上角，这里不再重复。
+  当前页高亮：比较 page.url 与目标 url。
+{%- endcomment -%}
+{%- assign current = page.url -%}
+
+<aside class="side-nav" aria-label="栏目导航">
+  <nav>
+    <p class="side-nav-title">栏目</p>
+    <ul class="side-nav-list">
+      <li>
+        <a class="side-link{% if current == '/' %} is-active{% endif %}" href="{{ "/" | relative_url }}">全部</a>
+      </li>
+      {%- for column in site.columns -%}
+      <li>
+        <a class="side-link{% if current == column.url %} is-active{% endif %}" href="{{ column.url | relative_url }}">{{ column.title }}</a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</aside>

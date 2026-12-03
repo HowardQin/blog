@@ -1,0 +1,14 @@
+<header class="site-header" role="banner">
+
+  <div class="wrapper">
+    {%- comment -%}
+      覆盖主题版 header：顶部横向菜单只保留 About（放回右上角），
+      其余栏目由左侧边栏承担。
+    {%- endcomment -%}
+    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+
+    <nav class="top-nav" aria-label="顶部导航">
+      <a class="page-link" href="{{ "/about/" | relative_url }}">About</a>
+    </nav>
+  </div>
+</header>

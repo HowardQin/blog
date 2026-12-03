@@ -1,0 +1,144 @@
+---
+# 覆盖主题的主样式表：先引入 minima，再追加自定义部分
+---
+
+@import "minima";
+
+/* ---------- 两栏骨架：左侧栏 + 右主体 ---------- */
+
+/* 内容区放宽，给侧栏腾出空间 */
+.wrapper {
+  max-width: 1040px;
+}
+
+.layout-shell {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.side-nav {
+  flex: 0 0 150px;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.side-nav-title {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #828282;
+  margin: 0 0 0.4rem;
+}
+
+.side-nav-list {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+}
+
+.side-link {
+  display: block;
+  padding: 0.3rem 0.55rem;
+  margin-left: -0.55rem;
+  border-radius: 4px;
+  color: #424242;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.side-link:hover {
+  background: #f4f4f4;
+  color: #111;
+  text-decoration: none;
+}
+
+.side-link.is-active {
+  background: #f0f0f0;
+  color: #111;
+  font-weight: 600;
+}
+
+.main-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 纯标题列表 ---------- */
+
+.post-list-plain {
+  margin-left: 0;
+  margin-top: 0;
+}
+
+.post-list-plain > li {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 17px;
+}
+
+.post-list-plain .post-link {
+  font-size: 17px;
+}
+
+/* ---------- 页头右上角的 About 链接 ---------- */
+
+.top-nav {
+  float: right;
+  line-height: 56px;
+}
+
+.top-nav .page-link {
+  color: #424242;
+  text-decoration: none;
+}
+
+.top-nav .page-link:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+/* ---------- 窄屏：侧栏改为顶部横排 ---------- */
+
+@media screen and (max-width: 700px) {
+  .layout-shell {
+    display: block;
+  }
+
+  .side-nav {
+    position: static;
+    display: block;
+    margin-bottom: 1.8rem;
+  }
+
+  .side-nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .side-nav-list .side-link {
+    margin-left: 0;
+    border: 1px solid #e6e6e6;
+  }
+}
+
+/* 手机上站名会独占一行，About 用绝对定位钉在右上角 */
+@media screen and (max-width: 600px) {
+  .site-header .wrapper {
+    position: relative;
+  }
+
+  .top-nav {
+    position: absolute;
+    right: 15px;
+    top: 0;
+    line-height: 56px;
+  }
+
+  .site-title {
+    padding-right: 60px;
+  }
+}
+
