@@ -63,6 +63,22 @@
   min-width: 0;
 }
 
+/* ---------- 首页按月分组 ---------- */
+
+.month-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: #828282;
+  letter-spacing: 0.04em;
+  padding-bottom: 0.35rem;
+  margin: 2.2rem 0 0.9rem;
+  border-bottom: 1px solid #ececec;
+}
+
+.month-heading:first-of-type {
+  margin-top: 0.6rem;
+}
+
 /* ---------- 纯标题列表 ---------- */
 
 .post-list-plain {
